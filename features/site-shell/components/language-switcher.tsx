@@ -18,6 +18,8 @@ type LanguageSwitcherProps = {
   /** Accessible name of the navigation, e.g. "Language". */
   label: string;
   tone?: "default" | "on-dark";
+  /** Tighter spacing for the mobile header bar. */
+  compact?: boolean;
   /** Called after a language link is chosen, e.g. to close the mobile menu. */
   onNavigate?: () => void;
 };
@@ -31,6 +33,7 @@ export const LanguageSwitcher = ({
   locale,
   label,
   tone = "default",
+  compact = false,
   onNavigate,
 }: LanguageSwitcherProps) => {
   const pathname = usePathname();
@@ -38,7 +41,7 @@ export const LanguageSwitcher = ({
 
   return (
     <nav aria-label={label}>
-      <ul className="flex items-center gap-1">
+      <ul className={cn("flex items-center", compact ? "gap-0.5 sm:gap-1" : "gap-1")}>
         {locales.map((code) => {
           const current = code === locale;
 
@@ -52,7 +55,10 @@ export const LanguageSwitcher = ({
                 aria-label={localeNativeName[code]}
                 onClick={onNavigate}
                 className={cn(
-                  "inline-flex min-h-11 items-center px-1.5 text-small tracking-wide",
+                  "inline-flex min-h-11 items-center tracking-wide",
+                  compact
+                    ? "px-1 text-[0.75rem] sm:px-1.5 sm:text-small"
+                    : "px-1.5 text-small",
                   current
                     ? "font-semibold underline underline-offset-4"
                     : tone === "on-dark"

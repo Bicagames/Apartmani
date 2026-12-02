@@ -66,7 +66,7 @@ export function buildMetadata({
           url: resolveImageUrl("/opengraph-image"),
           width: 1200,
           height: 630,
-          alt: `${siteName} Subotica`,
+          alt: siteName,
         }
       : undefined;
 

@@ -3,7 +3,7 @@ import { siteName } from "@/config/site";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: `${siteName} Subotica`,
+    name: siteName,
     short_name: "Family Resort",
     description:
       "Fully equipped lux apartments in Subotica for a long-term stay.",

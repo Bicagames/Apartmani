@@ -1,7 +1,11 @@
 const site = {
-  name: "FAMILY RESORT",
+  name: "FAMILY RESORT APARTMENTS SUBOTICA",
+  wordmark: {
+    primary: "FAMILY RESORT",
+    secondary: "APARTMENTS SUBOTICA",
+  },
   skipLink: "Skip to content",
-  homeLabel: "FAMILY RESORT, home",
+  homeLabel: "FAMILY RESORT APARTMENTS SUBOTICA, home",
   nav: {
     label: "Main",
     apartments: "Apartments",

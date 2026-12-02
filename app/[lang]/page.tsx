@@ -73,7 +73,7 @@ export default async function HomePage() {
       <JsonLd data={jsonLd} />
       <Hero
         locale={locale}
-        title={messages.site.name}
+        title={messages.hero.brand}
         messages={messages.hero}
       />
       <ApartmentsSection messages={messages.apartments} />

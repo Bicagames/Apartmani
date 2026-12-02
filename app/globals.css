@@ -311,8 +311,8 @@
 }
 
 /* Mobile menu open: lock page scroll. The <dialog> sets `data-menu-open`.
-   Limited to below `md`, where the menu exists. */
-@media (width < theme(--breakpoint-md)) {
+   Limited to below `lg`, where the menu exists. */
+@media (width < theme(--breakpoint-lg)) {
   body:has([data-menu-open="true"]) {
     overflow: hidden;
   }

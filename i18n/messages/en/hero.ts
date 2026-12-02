@@ -1,4 +1,5 @@
 const hero = {
+  brand: "Family resort apartments",
   eyebrow: "Subotica",
   heading: "Luxury apartments for long stays in Subotica",
   lead:

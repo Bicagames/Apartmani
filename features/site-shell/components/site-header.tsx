@@ -41,16 +41,17 @@ export const SiteHeader = ({ locale, messages, solid }: SiteHeaderProps) => {
         aria-hidden="true"
         className="site-header-bg absolute inset-0 border-b border-border bg-bg shadow-sm"
       />
-      <Container className="relative grid h-full grid-cols-[1fr_auto] items-center gap-6 md:grid-cols-[auto_1fr_auto]">
+      <Container className="relative grid h-full grid-cols-[1fr_auto] items-center gap-2 sm:gap-4 lg:grid-cols-[auto_1fr_auto] lg:gap-6">
         <Wordmark
-          name={messages.name}
+          name={messages.wordmark.primary}
+          subtitle={messages.wordmark.secondary}
           href={localizedPath(locale, "/")}
           label={messages.homeLabel}
-          className="justify-self-start"
+          className="min-w-0 justify-self-start"
         />
 
-        <nav aria-label={messages.nav.label} className="hidden md:block">
-          <ul className="flex items-center justify-center gap-6 lg:gap-8">
+        <nav aria-label={messages.nav.label} className="hidden lg:block">
+          <ul className="flex items-center justify-center gap-5 xl:gap-8">
             {items.map((item) => (
               <li key={item.href}>
                 <Link
@@ -64,21 +65,27 @@ export const SiteHeader = ({ locale, messages, solid }: SiteHeaderProps) => {
           </ul>
         </nav>
 
-        <div className="col-start-2 flex items-center justify-self-end gap-2 md:col-start-3 lg:gap-4">
+        <div className="col-start-2 flex items-center justify-self-end gap-1 sm:gap-2 lg:col-start-3 lg:gap-4">
+          <LanguageSwitcher
+            locale={locale}
+            label={messages.languages.label}
+            compact
+          />
           <div className="hidden lg:block">
-            <LanguageSwitcher locale={locale} label={messages.languages.label} />
-          </div>
-          <div className="hidden md:block">
-            <ButtonLink href={cta.href} className="max-lg:px-4">
+            <ButtonLink href={cta.href} className="max-xl:px-4">
               {cta.label}
             </ButtonLink>
           </div>
           <MobileMenu
             items={items}
             cta={cta}
-            brand={<Wordmark name={messages.name} onDark />}
-            locale={locale}
-            languageLabel={messages.languages.label}
+            brand={
+              <Wordmark
+                name={messages.wordmark.primary}
+                subtitle={messages.wordmark.secondary}
+                onDark
+              />
+            }
             labels={{
               title: messages.menu.title,
               nav: messages.nav.label,

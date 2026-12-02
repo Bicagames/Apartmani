@@ -3,9 +3,7 @@
 import { Menu, X } from "lucide-react";
 import Link from "next/link";
 import { useId, useRef, useState, type ReactNode } from "react";
-import { LanguageSwitcher } from "@/features/site-shell/components/language-switcher";
 import type { NavItem } from "@/features/site-shell/nav-items";
-import type { Locale } from "@/i18n/config";
 import { ButtonLink } from "@/shared/ui/button";
 
 type MobileMenuProps = {
@@ -13,9 +11,6 @@ type MobileMenuProps = {
   cta: NavItem;
   /** Wordmark shown in the panel's top bar (rendered on the server). */
   brand: ReactNode;
-  locale: Locale;
-  /** Accessible name of the language navigation. */
-  languageLabel: string;
   labels: {
     /** Accessible name of the panel (dialog). */
     title: string;
@@ -37,8 +32,6 @@ export const MobileMenu = ({
   items,
   cta,
   brand,
-  locale,
-  languageLabel,
   labels,
 }: MobileMenuProps) => {
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -55,7 +48,7 @@ export const MobileMenu = ({
   };
 
   return (
-    <div className="md:hidden">
+    <div className="lg:hidden">
       <button
         type="button"
         onClick={handleOpen}
@@ -105,22 +98,14 @@ export const MobileMenu = ({
               </li>
             ))}
           </ul>
-          <div className="flex flex-col gap-6">
-            <LanguageSwitcher
-              locale={locale}
-              label={languageLabel}
-              tone="on-dark"
-              onNavigate={handleClose}
-            />
-            <ButtonLink
-              href={cta.href}
-              variant="on-dark"
-              onClick={handleClose}
-              className="w-full"
-            >
-              {cta.label}
-            </ButtonLink>
-          </div>
+          <ButtonLink
+            href={cta.href}
+            variant="on-dark"
+            onClick={handleClose}
+            className="w-full"
+          >
+            {cta.label}
+          </ButtonLink>
         </nav>
       </dialog>
     </div>

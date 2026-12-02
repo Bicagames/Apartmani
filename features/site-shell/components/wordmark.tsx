@@ -3,8 +3,10 @@ import { cn } from "@/shared/lib/cn";
 import { AppImage } from "@/shared/ui/image";
 
 type WordmarkProps = {
-  /** Visible text, from `messages.site.name`. */
+  /** Primary brand line, or full name when `subtitle` is omitted. */
   name: string;
+  /** Optional second row shown beneath `name`. */
+  subtitle?: string;
   /** Renders a link when set (header, footer); plain text otherwise. */
   href?: string;
   /** Accessible name of the link. Must contain the visible text. */
@@ -14,8 +16,7 @@ type WordmarkProps = {
   className?: string;
 };
 
-const classes =
-  "inline-flex min-h-11 items-center gap-3 font-display text-[1.5rem] leading-[1.2] font-semibold lg:text-h3 tracking-[0.14em] whitespace-nowrap uppercase";
+const classes = "inline-flex min-h-11 items-center gap-2 sm:gap-3 uppercase";
 
 const Logo = ({ onDark }: { onDark?: boolean }) => (
   <AppImage
@@ -24,7 +25,7 @@ const Logo = ({ onDark }: { onDark?: boolean }) => (
     width={156}
     height={303}
     className={cn(
-      "h-9 w-auto md:h-11",
+      "h-11 w-auto shrink-0 sm:h-12 lg:h-14",
       onDark && "brightness-0 invert",
     )}
   />
@@ -32,24 +33,43 @@ const Logo = ({ onDark }: { onDark?: boolean }) => (
 
 export const Wordmark = ({
   name,
+  subtitle,
   href,
   label,
   onDark,
   className,
 }: WordmarkProps) => {
+  const content = (
+    <>
+      <Logo onDark={onDark} />
+      <span className="flex min-w-0 flex-col leading-none">
+        <span className="font-display text-[1rem] leading-[1.05] font-semibold tracking-[0.07em] whitespace-nowrap sm:text-[1.25rem] sm:tracking-[0.11em] lg:text-[1.5rem] lg:tracking-[0.13em]">
+          {name}
+        </span>
+        {subtitle ? (
+          <>
+            {" "}
+            <span
+              className={cn(
+                "mt-0.5 font-sans text-[0.5625rem] leading-[1.1] font-semibold tracking-[0.06em] whitespace-nowrap sm:mt-1 sm:text-[0.6875rem] sm:tracking-[0.11em] lg:text-[0.75rem] lg:tracking-[0.14em]",
+                onDark ? "text-on-dark/85" : "text-text/85",
+              )}
+            >
+              {subtitle}
+            </span>
+          </>
+        ) : null}
+      </span>
+    </>
+  );
+
   if (href) {
     return (
       <Link href={href} aria-label={label} className={cn(classes, className)}>
-        <Logo onDark={onDark} />
-        {name}
+        {content}
       </Link>
     );
   }
 
-  return (
-    <span className={cn(classes, className)}>
-      <Logo onDark={onDark} />
-      {name}
-    </span>
-  );
+  return <span className={cn(classes, className)}>{content}</span>;
 };

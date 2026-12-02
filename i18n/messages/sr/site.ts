@@ -1,7 +1,11 @@
 const site = {
-  name: "FAMILY RESORT",
+  name: "FAMILY RESORT APARTMENTS SUBOTICA",
+  wordmark: {
+    primary: "FAMILY RESORT",
+    secondary: "APARTMENTS SUBOTICA",
+  },
   skipLink: "Preskoči na sadržaj",
-  homeLabel: "FAMILY RESORT, početna stranica",
+  homeLabel: "FAMILY RESORT APARTMENTS SUBOTICA, početna stranica",
   nav: {
     label: "Glavna navigacija",
     apartments: "Apartmani",

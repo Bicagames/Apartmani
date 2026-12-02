@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "FAMILY RESORT Subotica";
+export const alt = "FAMILY RESORT APARTMENTS SUBOTICA";
 export const size = {
   width: 1200,
   height: 630,
@@ -47,9 +47,10 @@ export default function OpenGraphImage() {
             fontWeight: 500,
             letterSpacing: "0.08em",
             color: "#DCCBB2",
+            textTransform: "uppercase",
           }}
         >
-          Subotica
+          APARTMENTS SUBOTICA
         </div>
       </div>
     ),

@@ -33,7 +33,8 @@ export const SiteFooter = ({ locale, messages }: SiteFooterProps) => {
         <div className="grid gap-12 md:grid-cols-[1.4fr_1fr] md:gap-8">
           <div className="flex flex-col items-start gap-3">
             <Wordmark
-              name={messages.name}
+              name={messages.wordmark.primary}
+              subtitle={messages.wordmark.secondary}
               href={localizedPath(locale, "/")}
               label={messages.homeLabel}
               onDark

@@ -1,6 +1,6 @@
 const rawSiteUrl = process.env.SITE_URL?.trim().replace(/\/+$/, "");
 
-export const siteName = "FAMILY RESORT";
+export const siteName = "FAMILY RESORT APARTMENTS SUBOTICA";
 
 export const address: {
   street: string;
