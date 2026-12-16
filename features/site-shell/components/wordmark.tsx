@@ -25,7 +25,7 @@ const Logo = ({ onDark }: { onDark?: boolean }) => (
     width={156}
     height={303}
     className={cn(
-      "h-11 w-auto shrink-0 sm:h-12 lg:h-14",
+      "h-12 w-auto shrink-0 sm:h-14 lg:h-16",
       onDark && "brightness-0 invert",
     )}
   />
@@ -51,7 +51,7 @@ export const Wordmark = ({
             {" "}
             <span
               className={cn(
-                "mt-0.5 font-sans text-[0.5625rem] leading-[1.1] font-semibold tracking-[0.06em] whitespace-nowrap sm:mt-1 sm:text-[0.6875rem] sm:tracking-[0.11em] lg:text-[0.75rem] lg:tracking-[0.14em]",
+                "mt-0.5 font-sans text-[0.5625rem] leading-[1.1] font-semibold tracking-[0.17em] whitespace-nowrap sm:mt-1 sm:text-[0.6875rem] sm:tracking-[0.24em] lg:text-[0.75rem] lg:tracking-[0.35em]",
                 onDark ? "text-on-dark/85" : "text-text/85",
               )}
             >
